@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b12">
+  <meta name="description" content="Detail media di Myhink Nexus.">
+  <title>Myhink Nexus — Detail</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="./index.html" aria-label="Myhink Nexus, beranda"><span class="brand-mark">MN</span><span class="brand-name">MYHINK <span>//</span> NEXUS</span></a>
+    <nav class="main-nav" aria-label="Navigasi utama"><a href="./index.html">KATALOG</a><a href="./search.html">PENCARIAN</a></nav>
+    <span class="header-spacer"></span>
+    <div class="account-area"><span id="accountStatus" class="account-name" hidden></span><a id="dashboardLink" class="button button-quiet button-small" href="./dashboard.html" hidden>DASHBOARD</a><a id="adminDashboardLink" class="button button-quiet button-small" href="./admin.html" hidden>ADMIN</a><button id="authOpenButton" class="button button-quiet" type="button">LOGIN / REGISTER</button><button id="logoutButton" class="button button-quiet button-small" type="button" hidden>LOGOUT</button></div>
+  </div></header>
+  <main class="page-shell">
+    <a id="backButton" class="detail-back" href="./index.html">← Kembali</a>
+    <div id="detailStatus" class="loading-state" role="status" aria-live="polite">Memuat detail…</div>
+    <section id="detailContent" hidden>
+      <div class="detail-layout">
+        <div class="detail-poster"><img id="detailImage" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 400'%3E%3Crect width='300' height='400' fill='%23101a2b'/%3E%3Cpath d='M90 170h120M90 200h120M90 230h75' stroke='%232d456b' stroke-width='8'/%3E%3C/svg%3E" alt="Poster media" loading="eager"></div>
+        <div class="detail-info">
+          <span id="detailCategory" class="eyebrow">MEDIA DETAIL</span><h1 id="detailTitle">—</h1><p id="detailSubtitle" class="detail-subtitle"></p>
+          <div class="detail-data"><span id="detailRating" class="data-tag">Skor sumber: N/A</span><span id="detailStatusTag" class="data-tag">Status: N/A</span><span id="detailGenres" class="data-tag">Genre: N/A</span></div>
+          <div id="detailActions" class="detail-actions"><button id="detailLikeButton" class="button" type="button">♡ Like</button><button id="detailSaveButton" class="button" type="button">＋ Simpan</button></div>
+          <div class="section-heading"><h2>Sinopsis</h2></div><p id="detailSynopsis" class="synopsis">Informasi sinopsis tidak tersedia.</p>
+          <div id="extraInfoSection" hidden><div class="section-heading"><h2>Informasi tambahan</h2></div><div id="extraInfoList" class="detail-data"></div></div>
+        </div>
+      </div>
+      <div class="detail-lower">
+        <section class="panel" aria-labelledby="ratingHeading"><div class="panel-heading"><h2 id="ratingHeading">Rating & catatan kamu</h2><span id="yourScore" class="score-readout">Belum diberi rating</span></div>
+          <div class="panel-body"><form id="ratingForm" class="form-stack"><label><span class="field-label">Skor (1.0–10.0)</span><select id="ratingScore" class="select-field" name="score" required></select></label><label><span class="field-label">Catatan pribadi</span><textarea id="ratingNote" class="text-area" name="note" maxlength="500" placeholder="Tulis catatan singkat untuk dirimu"></textarea></label><p id="ratingMessage" class="subtle" role="status"></p><div class="detail-actions"><button id="saveRatingButton" class="button button-primary" type="submit">Simpan rating</button><button id="deleteRatingButton" class="button button-quiet button-danger" type="button" hidden>Hapus rating</button></div></form></div>
+        </section>
+        <section id="gamePricePanel" class="panel" aria-labelledby="gamePriceHeading" hidden><div class="panel-heading"><h2 id="gamePriceHeading">Harga & penawaran</h2><span class="eyebrow">STORE DATA</span></div><div class="panel-body"><div id="gamePriceSummary" class="form-stack"><span id="gameCurrentPrice" class="price-highlight">N/A</span><span id="gameRetailPrice" class="subtle">Harga normal: N/A</span><span id="gameDiscount" class="mono" style="color:var(--green)">Diskon: N/A</span><span id="gameCheapestPrice" class="subtle">Harga terendah tercatat: N/A</span></div><div class="section-heading"><h2>Penawaran store</h2></div><div id="storeOffersStatus" class="empty-state">Data penawaran store tidak tersedia.</div><div id="storeOffersWrap" hidden><table class="store-table"><thead><tr><th>Store / ID</th><th>Harga promo</th><th>Retail</th><th>Hemat</th></tr></thead><tbody id="storeOffersBody"></tbody></table></div></div></section>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><span>MYHINK NEXUS / ITEM DETAIL</span><a href="./index.html">Kembali ke katalog</a></div></footer>
+  <div id="authModal" class="modal-backdrop" hidden><section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="auth-modal-header"><h2 id="authTitle">Akun Myhink Nexus</h2><button id="authCloseButton" class="button icon-button button-quiet" type="button" aria-label="Tutup">×</button></div><div class="auth-modal-body"><div class="auth-tabs"><button id="loginTab" class="button button-primary" type="button" aria-pressed="true">Login</button><button id="registerTab" class="button button-quiet" type="button" aria-pressed="false">Register</button></div><form id="authForm" class="form-stack" novalidate><label id="usernameFieldWrap"><span class="field-label">Username</span><input id="authUsername" class="field" name="username" autocomplete="username" minlength="3" placeholder="Nama pengguna" required></label><label id="emailFieldWrap" hidden><span class="field-label">Email</span><input id="authEmail" class="field" type="email" name="email" autocomplete="email" placeholder="nama@contoh.com"></label><label id="identifierFieldWrap" hidden><span class="field-label">Username atau email</span><input id="authIdentifier" class="field" name="identifier" autocomplete="username" placeholder="Nama pengguna atau email"></label><label><span class="field-label">Password</span><input id="authPassword" class="field" type="password" name="password" autocomplete="current-password" minlength="8" placeholder="Minimal 8 karakter" required></label><p id="authMessage" class="auth-message" role="alert"></p><button id="authSubmitButton" class="button button-primary" type="submit">Login</button></form></div></section></div>
+  <script type="module" src="./js/detail.js"></script>
+</body>
+</html>

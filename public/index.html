@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b12">
+  <meta name="description" content="Katalog anime, film, game, buku, novel, manga, dan light novel di Myhink Nexus.">
+  <title>Myhink Nexus — Katalog</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="./index.html" aria-label="Myhink Nexus, beranda"><span class="brand-mark">MN</span><span class="brand-name">MYHINK <span>//</span> NEXUS</span></a>
+    <nav class="main-nav" aria-label="Navigasi utama"><a href="./index.html" aria-current="page">KATALOG</a><a href="./search.html">PENCARIAN</a></nav>
+    <span class="header-spacer"></span>
+    <div class="account-area"><span id="accountStatus" class="account-name" hidden></span><a id="dashboardLink" class="button button-quiet button-small" href="./dashboard.html" hidden>DASHBOARD</a><a id="adminDashboardLink" class="button button-quiet button-small" href="./admin.html" hidden>ADMIN</a><button id="authOpenButton" class="button button-quiet" type="button">LOGIN / REGISTER</button><button id="logoutButton" class="button button-quiet button-small" type="button" hidden>LOGOUT</button></div>
+  </div></header>
+
+  <main class="page-shell">
+    <section class="page-intro" aria-labelledby="pageTitle">
+      <div class="intro-copy"><span class="eyebrow">Satu katalog / tujuh dunia</span><h1 id="pageTitle" class="page-title">MYHINK <span class="title-accent">NEXUS</span></h1><p>Temukan anime, film, game, buku, novel, manga, dan light novel. Simpan pilihanmu dan catat rating pribadi dalam satu hub.</p></div>
+      <div class="intro-actions"><a class="button button-primary" href="./search.html">Cari judul</a><a id="collectionLink" class="button" href="./dashboard.html">Koleksi saya</a></div>
+    </section>
+
+    <section aria-label="Katalog media">
+      <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="Pilih kategori">
+        <button class="category-tab" type="button" role="tab" data-category="anime" aria-selected="true">Anime <code>ANIME</code></button>
+        <button class="category-tab" type="button" role="tab" data-category="film" aria-selected="false">Film / Series <code>FILM</code></button>
+        <button class="category-tab" type="button" role="tab" data-category="game" aria-selected="false">Game <code>GAME</code></button>
+        <button class="category-tab" type="button" role="tab" data-category="buku" aria-selected="false">Buku <code>BUKU</code></button>
+        <button class="category-tab" type="button" role="tab" data-category="novel" aria-selected="false">Novel <code>NOVEL</code></button>
+        <button class="category-tab" type="button" role="tab" data-category="manga" aria-selected="false">Manga <code>MANGA</code></button>
+        <button class="category-tab" type="button" role="tab" data-category="ln" aria-selected="false">Light Novel <code>LN</code></button>
+      </div>
+      <div class="catalog-toolbar"><p id="catalogLabel">Anime populer</p><span class="eyebrow">DATA DARI SUMBER API</span></div>
+      <div id="catalogStatus" class="status-message" role="status" aria-live="polite">Memuat katalog…</div>
+      <div id="catalogGrid" class="catalog-grid" aria-live="polite"></div>
+    </section>
+
+
+  </main>
+
+  <footer class="site-footer"><div class="footer-inner"><span>MYHINK NEXUS / MEDIA INDEX</span><a href="./search.html">Buka pencarian</a></div></footer>
+  <div id="authModal" class="modal-backdrop" hidden>
+    <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="auth-modal-header"><h2 id="authTitle">Akun Myhink Nexus</h2><button id="authCloseButton" class="button icon-button button-quiet" type="button" aria-label="Tutup">×</button></div>
+      <div class="auth-modal-body"><div class="auth-tabs"><button id="loginTab" class="button button-primary" type="button" aria-pressed="true">Login</button><button id="registerTab" class="button button-quiet" type="button" aria-pressed="false">Register</button></div>
+        <form id="authForm" class="form-stack" novalidate>
+          <label id="usernameFieldWrap"><span class="field-label">Username</span><input id="authUsername" class="field" name="username" autocomplete="username" minlength="3" placeholder="Nama pengguna" required></label>
+          <label id="emailFieldWrap" hidden><span class="field-label">Email</span><input id="authEmail" class="field" type="email" name="email" autocomplete="email" placeholder="nama@contoh.com"></label>
+          <label id="identifierFieldWrap" hidden><span class="field-label">Username atau email</span><input id="authIdentifier" class="field" name="identifier" autocomplete="username" placeholder="Nama pengguna atau email"></label>
+          <label><span class="field-label">Password</span><input id="authPassword" class="field" type="password" name="password" autocomplete="current-password" minlength="8" placeholder="Minimal 8 karakter" required></label>
+          <p id="authMessage" class="auth-message" role="alert"></p><button id="authSubmitButton" class="button button-primary" type="submit">Login</button>
+        </form>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

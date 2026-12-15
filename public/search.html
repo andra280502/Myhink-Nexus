@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b12">
+  <meta name="description" content="Cari media lintas kategori di Myhink Nexus.">
+  <title>Myhink Nexus — Pencarian</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="./index.html" aria-label="Myhink Nexus, beranda"><span class="brand-mark">MN</span><span class="brand-name">MYHINK <span>//</span> NEXUS</span></a>
+    <nav class="main-nav" aria-label="Navigasi utama"><a href="./index.html">KATALOG</a><a href="./search.html" aria-current="page">PENCARIAN</a></nav>
+    <span class="header-spacer"></span>
+    <div class="account-area"><span id="accountStatus" class="account-name" hidden></span><a id="dashboardLink" class="button button-quiet button-small" href="./dashboard.html" hidden>DASHBOARD</a><a id="adminDashboardLink" class="button button-quiet button-small" href="./admin.html" hidden>ADMIN</a><button id="authOpenButton" class="button button-quiet" type="button">LOGIN / REGISTER</button><button id="logoutButton" class="button button-quiet button-small" type="button" hidden>LOGOUT</button></div>
+  </div></header>
+  <main class="page-shell">
+    <section class="page-intro" aria-labelledby="pageTitle"><div class="intro-copy"><span class="eyebrow">Temukan media</span><h1 id="pageTitle" class="page-title">PENCARIAN</h1><p>Cari judul dari satu kategori atau telusuri semua sumber yang tersedia.</p></div></section>
+    <section class="search-panel" aria-label="Form pencarian"><form id="searchForm" class="search-form">
+      <label><span class="field-label">Kata kunci</span><input id="searchQuery" class="field" name="q" type="search" placeholder="Contoh: judul yang ingin dicari" required></label>
+      <label><span class="field-label">Kategori</span><select id="searchCategory" class="select-field" name="cat"><option value="all">Semua kategori</option><option value="anime">Anime</option><option value="film">Film / Series</option><option value="game">Game</option><option value="buku">Buku</option><option value="novel">Novel</option><option value="manga">Manga</option><option value="ln">Light Novel</option></select></label>
+      <button id="searchSubmitButton" class="button button-primary" type="submit">Cari</button>
+    </form></section>
+    <section class="history-block" aria-labelledby="historyHeading"><div class="history-header"><h2 id="historyHeading">Riwayat pencarian</h2><button id="clearHistoryButton" class="button button-quiet button-small" type="button">Hapus riwayat</button></div><div id="historyStatus" class="empty-state" role="status">Login untuk menyimpan dan melihat riwayat pencarian.</div><div id="searchHistory" class="history-chips"></div></section>
+    <section aria-labelledby="resultsHeading"><div class="search-results-heading"><h2 id="resultsHeading">Hasil pencarian</h2><p id="resultsCount" class="results-count"></p></div><div id="searchStatus" class="status-message" role="status" aria-live="polite">Masukkan kata kunci untuk memulai pencarian.</div><div id="searchResults" class="catalog-grid" aria-live="polite"></div></section>
+  </main>
+  <footer class="site-footer"><div class="footer-inner"><span>MYHINK NEXUS / QUERY</span><a href="./index.html">Kembali ke katalog</a></div></footer>
+  <div id="authModal" class="modal-backdrop" hidden>
+    <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><div class="auth-modal-header"><h2 id="authTitle">Akun Myhink Nexus</h2><button id="authCloseButton" class="button icon-button button-quiet" type="button" aria-label="Tutup">×</button></div>
+      <div class="auth-modal-body"><div class="auth-tabs"><button id="loginTab" class="button button-primary" type="button" aria-pressed="true">Login</button><button id="registerTab" class="button button-quiet" type="button" aria-pressed="false">Register</button></div>
+        <form id="authForm" class="form-stack" novalidate>
+          <label id="usernameFieldWrap"><span class="field-label">Username</span><input id="authUsername" class="field" name="username" autocomplete="username" minlength="3" placeholder="Nama pengguna" required></label>
+          <label id="emailFieldWrap" hidden><span class="field-label">Email</span><input id="authEmail" class="field" type="email" name="email" autocomplete="email" placeholder="nama@contoh.com"></label>
+          <label id="identifierFieldWrap" hidden><span class="field-label">Username atau email</span><input id="authIdentifier" class="field" name="identifier" autocomplete="username" placeholder="Nama pengguna atau email"></label>
+          <label><span class="field-label">Password</span><input id="authPassword" class="field" type="password" name="password" autocomplete="current-password" minlength="8" placeholder="Minimal 8 karakter" required></label>
+          <p id="authMessage" class="auth-message" role="alert"></p><button id="authSubmitButton" class="button button-primary" type="submit">Login</button>
+        </form>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="./js/search.js"></script>
+</body>
+</html>
